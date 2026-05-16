@@ -1,0 +1,349 @@
+export default function GudangTopupWebsite() {
+  const products = [
+    {
+      title: 'Free Fire',
+      category: 'Game',
+      image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop',
+      items: ['5 Diamond', '12 Diamond', '50 Diamond', 'Membership']
+    },
+    {
+      title: 'Mobile Legends',
+      category: 'Game',
+      image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1200&auto=format&fit=crop',
+      items: ['86 Diamond', '172 Diamond', 'Weekly Pass']
+    },
+    {
+      title: 'PUBG Mobile',
+      category: 'Game',
+      image: 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?q=80&w=1200&auto=format&fit=crop',
+      items: ['60 UC', '325 UC', '660 UC']
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-100 text-slate-900">
+      <header className="bg-blue-700 text-white shadow-lg sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+          <div>
+            <h1 className="text-2xl font-bold">gudang topup .id</h1>
+            <p className="text-sm opacity-80">Top Up Game & Digital Store</p>
+          </div>
+
+          <div className="hidden md:flex gap-4 items-center">
+            <input
+              placeholder="Cari produk atau game..."
+              className="px-4 py-2 rounded-xl text-black w-80 outline-none"
+            />
+            <button className="bg-white text-blue-700 px-4 py-2 rounded-xl font-semibold">
+              Login
+            </button>
+            <button className="bg-black px-4 py-2 rounded-xl font-semibold">
+              Sign Up
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section className="max-w-7xl mx-auto px-6 py-8 grid lg:grid-cols-4 gap-6">
+        <aside className="bg-white rounded-3xl shadow-xl p-5 h-fit">
+          <h2 className="font-bold text-xl mb-4">Filter Produk</h2>
+
+          <div className="space-y-4">
+            <div>
+              <label className="font-semibold text-sm">Kategori</label>
+              <select className="w-full mt-2 border rounded-xl px-3 py-2">
+                <option>Semua</option>
+                <option>Game</option>
+                <option>Pulsa</option>
+                <option>E-Wallet</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="font-semibold text-sm">Metode Pembayaran</label>
+              <select className="w-full mt-2 border rounded-xl px-3 py-2">
+                <option>Semua Metode</option>
+                <option>QRIS</option>
+                <option>Transfer Bank</option>
+                <option>E-Wallet</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="font-semibold text-sm">Harga</label>
+              <div className="flex gap-2 mt-2">
+                <input placeholder="Min" className="w-full border rounded-xl px-3 py-2" />
+                <input placeholder="Max" className="w-full border rounded-xl px-3 py-2" />
+              </div>
+            </div>
+
+            <button className="w-full bg-blue-700 hover:bg-blue-800 transition text-white py-3 rounded-2xl font-bold">
+              Terapkan Filter
+            </button>
+          </div>
+        </aside>
+
+        <main className="lg:col-span-3 space-y-8">
+          <section className="bg-gradient-to-r from-blue-700 to-slate-900 text-white rounded-3xl p-8 shadow-xl">
+            <div className="max-w-xl space-y-4">
+              <h2 className="text-4xl font-extrabold leading-tight">
+                TOP UP GAME CEPAT & MURAH
+              </h2>
+              <p className="text-lg opacity-90">
+                Pesan produk digital langsung dari katalog online dengan proses otomatis.
+              </p>
+              <button className="bg-white text-blue-700 px-6 py-3 rounded-2xl font-bold">
+                Belanja Sekarang
+              </button>
+            </div>
+          </section>
+
+          <section>
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-2xl font-bold">Kategori Produk</h2>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {['Game', 'Pulsa', 'Voucher', 'E-Wallet'].map((item) => (
+                <div
+                  key={item}
+                  className="bg-white rounded-2xl shadow-lg p-5 text-center hover:scale-105 transition"
+                >
+                  <div className="text-4xl mb-2">🎮</div>
+                  <p className="font-semibold">{item}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-2xl font-bold">Produk Populer</h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+              {products.map((product) => (
+                <div
+                  key={product.title}
+                  className="bg-white rounded-3xl overflow-hidden shadow-xl"
+                >
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                    className="h-52 w-full object-cover"
+                  />
+
+                  <div className="p-5 space-y-4">
+                    <div>
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <h3 className="text-xl font-bold">{product.title}</h3>
+                          <p className="text-sm text-slate-500">{product.category}</p>
+                        </div>
+
+                        <button className="bg-slate-100 p-3 rounded-xl hover:bg-blue-100">
+                          🛒
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <p className="font-semibold">Pilihan Menu:</p>
+
+                      <div className="flex flex-wrap gap-2">
+                        {product.items.map((item) => (
+                          <button
+                            key={item}
+                            className="bg-blue-100 text-blue-700 px-3 py-2 rounded-xl text-sm font-medium"
+                          >
+                            {item}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3 pt-2">
+                      <button className="flex-1 bg-slate-200 py-3 rounded-2xl font-semibold hover:bg-slate-300">
+                        🛒 Keranjang
+                      </button>
+
+                      <button className="flex-1 bg-blue-700 text-white py-3 rounded-2xl font-bold hover:bg-blue-800">
+                        Beli
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="grid lg:grid-cols-2 gap-6">
+            <div className="bg-white rounded-3xl shadow-xl p-6">
+              <h2 className="text-2xl font-bold mb-4">Login / Sign Up</h2>
+
+              <div className="space-y-4">
+                <input
+                  type="email"
+                  placeholder="Masukkan Email"
+                  className="w-full border rounded-2xl px-4 py-3"
+                />
+
+                <input
+                  type="password"
+                  placeholder="Masukkan Password"
+                  className="w-full border rounded-2xl px-4 py-3"
+                />
+
+                <button className="w-full bg-blue-700 text-white py-3 rounded-2xl font-bold">
+                  Login
+                </button>
+
+                <button className="w-full bg-black text-white py-3 rounded-2xl font-bold">
+                  Sign Up
+                </button>
+
+                <div className="text-right">
+                  <a className="text-blue-700 text-sm font-semibold cursor-pointer">
+                    Lupa Password?
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl shadow-xl p-6">
+              <h2 className="text-2xl font-bold mb-4">Verifikasi OTP</h2>
+
+              <div className="space-y-4">
+                <p className="text-slate-600">
+                  OTP dikirim melalui Gmail dan hanya berlaku selama 10 menit.
+                </p>
+
+                <div className="flex gap-2 justify-between">
+                  {[1, 2, 3, 4, 5, 6].map((n) => (
+                    <input
+                      key={n}
+                      className="w-12 h-14 border rounded-xl text-center text-xl font-bold"
+                    />
+                  ))}
+                </div>
+
+                <button className="w-full bg-green-600 text-white py-3 rounded-2xl font-bold">
+                  Verifikasi OTP
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section className="bg-slate-900 text-white rounded-3xl shadow-xl p-6">
+            <div className="flex justify-between items-center mb-6">
+              <div>
+                <h2 className="text-3xl font-bold">Dashboard Admin</h2>
+                <p className="opacity-70">Password Rahasia Admin: 123445</p>
+              </div>
+
+              <button className="bg-blue-600 px-5 py-3 rounded-2xl font-bold">
+                Tambah Produk
+              </button>
+            </div>
+
+            <div className="grid lg:grid-cols-2 gap-6">
+              <div className="bg-white text-black rounded-3xl p-5 space-y-4">
+                <h3 className="text-xl font-bold">Tambah Produk Baru</h3>
+
+                <input
+                  placeholder="Link Logo Produk"
+                  className="w-full border rounded-2xl px-4 py-3"
+                />
+
+                <input
+                  placeholder="Nama Produk"
+                  className="w-full border rounded-2xl px-4 py-3"
+                />
+
+                <select className="w-full border rounded-2xl px-4 py-3">
+                  <option>Pilih Kategori</option>
+                  <option>Game</option>
+                  <option>Pulsa</option>
+                  <option>E-Wallet</option>
+                </select>
+
+                <textarea
+                  placeholder="Deskripsi Produk"
+                  className="w-full border rounded-2xl px-4 py-3 h-28"
+                />
+
+                <div>
+                  <label className="font-semibold block mb-2">
+                    Sub Produk / Pilihan Menu
+                  </label>
+
+                  <div className="space-y-2">
+                    <input
+                      placeholder="Contoh: 70 Diamond"
+                      className="w-full border rounded-2xl px-4 py-3"
+                    />
+
+                    <input
+                      placeholder="Contoh: Membership Mingguan"
+                      className="w-full border rounded-2xl px-4 py-3"
+                    />
+                  </div>
+                </div>
+
+                <button className="w-full bg-blue-700 text-white py-3 rounded-2xl font-bold">
+                  Simpan Produk
+                </button>
+              </div>
+
+              <div className="bg-white text-black rounded-3xl p-5 overflow-auto">
+                <h3 className="text-xl font-bold mb-4">Daftar Pesanan</h3>
+
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b">
+                      <th className="text-left py-3">Order</th>
+                      <th className="text-left py-3">Produk</th>
+                      <th className="text-left py-3">Status</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr className="border-b">
+                      <td className="py-3">#001</td>
+                      <td>Free Fire 70 Diamond</td>
+                      <td>
+                        <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">
+                          Selesai
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr className="border-b">
+                      <td className="py-3">#002</td>
+                      <td>ML Weekly Pass</td>
+                      <td>
+                        <span className="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold">
+                          Pending
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td className="py-3">#003</td>
+                      <td>PUBG 325 UC</td>
+                      <td>
+                        <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold">
+                          Diproses
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </section>
+    </div>
+  );
+}
